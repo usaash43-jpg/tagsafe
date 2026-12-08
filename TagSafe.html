@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TagSafe.in — Verified QR Privacy & Live Recovery System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060911;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #0b1120;
+      box-shadow: 0 0 80px rgba(0,0,0,0.9);
+      position: relative;
+      padding-bottom: 88px;
+    }
+    .view-section { display: none; animation: fadeIn 0.22s ease-out; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell border-x border-slate-800/80">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 glass px-4 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('home')">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
+        <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <h1 class="text-base font-extrabold tracking-tight leading-none">TagSafe<span class="text-sky-400">.in</span></h1>
+        <p class="text-[10px] text-slate-400 font-medium mt-0.5">Anti-Prank Verified QR</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="openDemoScan()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400 border border-slate-700 flex items-center gap-1.5 transition">
+        <i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Test Scan
+      </button>
+      <button id="topAuthBtn" onclick="switchView('login')" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
+        Login
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME UI VIEW ==================== -->
+  <section id="view-home" class="view-section active px-4 pt-5 space-y-6">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-5">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        GPS + Live Photo Proof • Anti-Prank Protected
+      </div>
+      <h2 class="text-2xl font-extrabold leading-tight">
+        Smart Vehicle & Key Tags <span class="gradient-text">With Live Proof & Private Chat.</span>
+      </h2>
+      <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+        No prank alerts. Anyone scanning your TagSafe QR must attach a <strong>live camera photo + GPS pin</strong>. You verify if it's real, accept to open a private chat, and even send a UPI reward if they saved your keys or pet.
+      </p>
+
+      <div class="mt-5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="homeSampleQr" src="" alt="Sample TagSafe QR" class="w-14 h-14 rounded-lg border border-slate-700 p-1 bg-slate-900" />
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Live Tag #TS-101</span>
+            <p class="text-sm font-bold text-white">1 Account = 1 Verified Tag</p>
+            <p class="text-[11px] text-slate-400">GPS + Camera Verification Active</p>
+          </div>
+        </div>
+        <button onclick="openDemoScan()" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-bold border border-sky-500/30 shrink-0">
+          Try Scan →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button onclick="switchView('order')" class="py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/20">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i> Get Tag (₹249)
+        </button>
+        <button onclick="switchView('activate')" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 border border-slate-700">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i> Activate Tag
+        </button>
+      </div>
+    </div>
+
+    <!-- Use Cases Grid -->
+    <div>
+      <h3 class="text-sm font-bold text-slate-200 mb-3">Protected Assets</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80" class="w-full h-24 object-cover opacity-80" />
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Car & Bike Parking</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Live photo proof prevents fake towing pranks.</p>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80" class="w-full h-24 object-cover opacity-80" />
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Lost Keys & Wallets</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Chat privately & send finder reward via UPI.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SCANNER VIEW (EVIDENCE + GPS + REALITY CHECK) ==================== -->
+  <section id="view-scan" class="view-section px-4 pt-5 space-y-4">
+    <div class="flex items-center justify-between">
+      <button onclick="switchView('home')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Home
+      </button>
+      <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold border border-emerald-500/30">
+        ● Anti-Prank Shield Active
+      </span>
+    </div>
+
+    <div id="scanLoading" class="text-center py-10 text-xs text-slate-400">Verifying Tag ID...</div>
+
+    <div id="scanContent" class="hidden space-y-4">
+      <!-- Tag Info Card -->
+      <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-4 text-center">
+        <span id="scanTagBadge" class="text-[11px] font-mono text-sky-400 font-bold">TAG ID: #TS-101</span>
+        <h2 id="scanOwnerTitle" class="text-lg font-extrabold text-white mt-0.5">Loading...</h2>
+        <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+          💬 "<span id="scanOwnerNote">...</span>"
+        </div>
+      </div>
+
+      <!-- STEP 1: MANDATORY LIVE EVIDENCE & GPS -->
+      <div id="evidenceFormBox" class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Step 1: Live Proof Required</h3>
+          <span id="gpsStatusBadge" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">📍 Requesting GPS...</span>
+        </div>
+
+        <p class="text-[11px] text-slate-400">
+          To prevent fake pranks, you must capture a <strong>live camera photo</strong> of the vehicle/item and share your current location.
+        </p>
+
+        <!-- Live Camera Input (capture="environment" forces live camera on mobile) -->
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">Take Live Evidence Photo *</label>
+          <input id="evidencePhotoInput" type="file" accept="image/*" capture="environment" onchange="previewEvidencePhoto(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950 hover:file:bg-sky-400 cursor-pointer" />
+          <div id="evidencePreviewWrap" class="hidden mt-2 relative">
+            <img id="evidencePreviewImg" class="w-full h-36 object-cover rounded-xl border border-slate-700" />
+            <span id="realityCheckPreview" class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 text-[10px] font-bold text-emerald-400 border border-emerald-500/40"></span>
+          </div>
+        </div>
+
+        <!-- Select Issue -->
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">Select Reason *</label>
+          <select id="alertReasonSelect" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500">
+            <option value="🚗 Vehicle is blocking gate / road">🚗 Vehicle is blocking gate / road</option>
+            <option value="💡 Lights or window left open">💡 Lights or window left open</option>
+            <option value="🔑 Found lost keys / wallet / item">🔑 Found lost keys / wallet / item</option>
+            <option value="🐾 Found lost pet">🐾 Found lost pet</option>
+            <option value="🚨 Emergency / Towing / Accident">🚨 Emergency / Towing / Accident</option>
+          </select>
+        </div>
+
+        <!-- Optional Note -->
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Short Message for Owner</label>
+          <input id="scannerNoteInput" type="text" placeholder="e.g. Parked near main gate, please move in 5 mins" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <button id="submitAlertBtn" onclick="submitVerifiedAlert()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition">
+          Send Verified Alert & Request Chat
+        </button>
+      </div>
+
+      <!-- STEP 2: WAITING FOR OWNER APPROVAL / LIVE CHAT UNLOCKED -->
+      <div id="scannerStatusBox" class="hidden rounded-2xl bg-slate-900 border border-sky-500/40 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="scannerApprovalBadge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+            ⏳ Waiting for Owner to Verify Photo...
+          </span>
+          <span class="text-[10px] text-slate-400 font-mono" id="scannerAlertIdLabel"></span>
+        </div>
+
+        <p id="scannerStatusDesc" class="text-xs text-slate-300">
+          Your live photo and GPS location have been sent to the owner. Once the owner taps <strong>Accept</strong>, private chat will unlock here automatically.
+        </p>
+
+        <!-- LIVE CHAT BOX (UNLOCKS ONLY WHEN OWNER ACCEPTS) -->
+        <div id="scannerChatContainer" class="hidden pt-2 border-t border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Owner Accepted! Private Chat Unlocked
+            </span>
+          </div>
+
+          <div id="scannerChatMessages" class="h-52 overflow-y-auto space-y-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800"></div>
+
+          <div class="flex items-center gap-2">
+            <label class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 cursor-pointer shrink-0" title="Send Photo">
+              <i data-lucide="image" class="w-4 h-4"></i>
+              <input type="file" accept="image/*" class="hidden" onchange="sendChatImage(event, 'Scanner')" />
+            </label>
+            <input id="scannerChatInput" type="text" placeholder="Type message to owner..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+            <button onclick="sendChatText('Scanner')" class="px-3.5 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">
+              Send
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. LOGIN PAGE ==================== -->
+  <section id="view-login" class="view-section px-4 pt-6 space-y-5">
+    <div class="text-center space-y-1.5">
+      <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center mx-auto">
+        <i data-lucide="lock" class="w-6 h-6 text-sky-400"></i>
+      </div>
+      <h2 class="text-xl font-extrabold text-white">Tag Owner Login</h2>
+      <p class="text-xs text-slate-400">Verify incoming photos, view GPS pins & chat privately</p>
+    </div>
+
+    <form onsubmit="handleFirebaseLogin(event)" class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+        <input id="loginEmail" type="email" required placeholder="owner@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+        <input id="loginPass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+      <p id="loginError" class="hidden text-xs text-rose-400 font-medium"></p>
+      <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
+        Sign In
+      </button>
+      <div class="pt-2 border-t border-slate-800 text-center">
+        <p class="text-[11px] text-slate-400">
+          Bought a TagSafe card? <button type="button" onclick="switchView('activate')" class="text-emerald-400 font-bold underline">Activate Your 1 Tag ID</button>
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ==================== 4. ACTIVATE TAG (1 DEVICE / 1 ACCOUNT = 1 TAG LOCK) ==================== -->
+  <section id="view-activate" class="view-section px-4 pt-5 space-y-4">
+    <div>
+      <h2 class="text-lg font-extrabold text-white">Activate Your TagSafe ID</h2>
+      <p class="text-xs text-slate-400">Anti-abuse rule: 1 account & device can register <strong>1 Tag ID</strong>.</p>
+    </div>
+
+    <form onsubmit="handleActivateTag(event)" class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Tag ID (e.g. TS-101)</label>
+        <input id="regTagId" type="text" required placeholder="TS-101" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white uppercase focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Vehicle / Pet / Item Name</label>
+        <input id="regTitle" type="text" required placeholder="e.g. Aarav's Hyundai Creta" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Your Email</label>
+        <input id="regEmail" type="email" required placeholder="you@gmail.com" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Create Password (Min 6 chars)</label>
+        <input id="regPass" type="password" required minlength="6" placeholder="••••••" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Your UPI ID (Optional — for receiving tips)</label>
+        <input id="regUpi" type="text" placeholder="yourname@okaxis" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+
+      <p id="regError" class="hidden text-xs text-rose-400 font-medium"></p>
+      <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+        Activate & Lock Tag to My Account
+      </button>
+    </form>
+  </section>
+
+  <!-- ==================== 5. OWNER DASHBOARD (VERIFY EVIDENCE + GPS + CHAT + REWARD) ==================== -->
+  <section id="view-dashboard" class="view-section px-4 pt-5 space-y-5">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-[11px] text-slate-400">Verified Owner</p>
+        <h2 id="dashUserEmail" class="text-sm font-extrabold text-white">owner@gmail.com</h2>
+      </div>
+      <button onclick="logoutFirebase()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-rose-400 text-xs font-semibold border border-slate-700">
+        Logout
+      </button>
+    </div>
+
+    <!-- QR & Parked Location Pin -->
+    <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-slate-800 p-4 space-y-3">
+      <div class="flex items-center gap-4">
+        <img id="dashQrImg" src="" alt="Owner QR" class="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0" />
+        <div class="space-y-1">
+          <span id="dashTagIdBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">ACTIVE</span>
+          <p class="text-sm font-bold text-white" id="dashLabelPreview">My Vehicle</p>
+          <button onclick="openMyLiveScan()" class="text-[11px] font-bold text-sky-400 hover:underline block">
+            Open Public Scan Page →
+          </button>
+        </div>
+      </div>
+
+      <!-- Owner Parked GPS Pin -->
+      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-200">My Parked GPS Location</p>
+          <p id="ownerSavedGpsText" class="text-[10px] text-slate-400">Not pinned yet (Pin to compare distance)</p>
+        </div>
+        <button onclick="saveOwnerParkedLocation()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-500/30 text-[11px] font-bold">
+          📍 Pin My Spot
+        </button>
+      </div>
+    </div>
+
+    <!-- INCOMING ALERTS & EVIDENCE VERIFICATION -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Incoming Alerts & Live Evidence</h3>
+        <span class="text-[10px] text-slate-400">Live Sync ●</span>
+      </div>
+      <div id="ownerAlertsFeed" class="space-y-3">
+        <p class="text-xs text-slate-500 bg-slate-900 p-4 rounded-xl border border-slate-800">No alerts yet. When someone scans your tag, their live photo & GPS pin appear here.</p>
+      </div>
+    </div>
+
+    <!-- OWNER ACTIVE CHAT MODAL / PANEL (WHEN ACCEPTED) -->
+    <div id="ownerChatPanel" class="hidden rounded-2xl bg-slate-900 border-2 border-emerald-500/50 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-extrabold text-emerald-400">● Live Encrypted Relay Chat</span>
+          <h4 id="ownerChatTitle" class="text-xs font-bold text-white">Chatting with Finder</h4>
+        </div>
+        <button onclick="closeOwnerChat()" class="text-xs text-slate-400 hover:text-white">✕ Close</button>
+      </div>
+
+      <div id="ownerChatMessages" class="h-56 overflow-y-auto space-y-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800"></div>
+
+      <!-- Reward / Tip Button for Good Samaritans -->
+      <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-bold text-amber-300">Want to reward this person?</p>
+          <p class="text-[10px] text-slate-400">Ask for their UPI ID in chat & send a thank-you reward!</p>
+        </div>
+        <button onclick="promptRewardMessage()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[11px] shrink-0">
+          🎁 Offer Reward
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 cursor-pointer shrink-0">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <input type="file" accept="image/*" class="hidden" onchange="sendChatImage(event, 'Owner')" />
+        </label>
+        <input id="ownerChatInput" type="text" placeholder="Reply to scanner..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+        <button onclick="sendChatText('Owner')" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
+          Send
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Tag Note -->
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Tag Display Settings</h3>
+      <input id="inputTagTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" placeholder="Vehicle / Item Title" />
+      <textarea id="inputTagNote" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" placeholder="Public note..."></textarea>
+      <button onclick="saveTagToFirebase()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-bold text-xs border border-slate-700">
+        Update Public Note
+      </button>
+      <p id="saveToast" class="hidden text-center text-[11px] text-emerald-400 font-semibold">✓ Updated!</p>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ORDER PAGE ==================== -->
+  <section id="view-order" class="view-section px-4 pt-5 space-y-4">
+    <h2 class="text-lg font-extrabold text-white">Order Verified TagSafe Kit</h2>
+    <div class="p-4 rounded-2xl bg-slate-900 border-2 border-sky-500 space-y-2">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-sm font-extrabold text-white">Car + Bike Combo Pack</h3>
+          <p class="text-[11px] text-slate-400">2 Windshield QR Stickers + 1 Keyring Tag</p>
+        </div>
+        <p class="text-lg font-extrabold text-sky-400">₹249</p>
+      </div>
+      <button onclick="orderWhatsApp('Car + Bike Combo Pack (₹249)')" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">
+        Order via WhatsApp / UPI
+      </button>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] glass border-t border-slate-800 px-6 py-2.5 flex items-center justify-between z-50">
+    <button onclick="switchView('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-400" data-target="home">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="openDemoScan()" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="scan">
+      <i data-lucide="camera" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Scan & Report</span>
+    </button>
+    <button onclick="switchView('order')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="order">
+      <i data-lucide="tag" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Get Tag</span>
+    </button>
+    <button onclick="handleAccountNav()" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="login">
+      <i data-lucide="user-circle" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold" id="navAccountText">Login</span>
+    </button>
+  </nav>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection, query, where, getDocs, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDbuAwbwf0yh_AgIDgvkGkagHi_jGkLfZ8",
+    authDomain: "tagsafe-f6b35.firebaseapp.com",
+    projectId: "tagsafe-f6b35",
+    storageBucket: "tagsafe-f6b35.firebasestorage.app",
+    messagingSenderId: "648874739337",
+    appId: "1:648874739337:web:dc65bbd08cc007a87da858",
+    measurementId: "G-0SPMWVXTB5"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Device ID to prevent 1 device registering multiple cars or spamming pranks
+  let deviceFingerprint = localStorage.getItem('tagsafe_device_id');
+  if (!deviceFingerprint) {
+    deviceFingerprint = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    localStorage.setItem('tagsafe_device_id', deviceFingerprint);
+  }
+
+  let currentUser = null;
+  let currentUserTagId = null;
+  let ownerTagData = null;
+  let activeScannedTagId = "TS-101";
+  let activeAlertDocId = null;
+  let scannerGps = null;
+  let compressedEvidenceBase64 = null;
+  let evidenceAuthenticity = { score: 0, label: "No Photo", isReal: false };
+  let unsubAlerts = null;
+  let unsubChat = null;
+
+  const baseUrl = window.location.origin + window.location.pathname;
+  document.getElementById('homeSampleQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(baseUrl + '?tag=TS-101')}&bgcolor=0f172a&color=38bdf8`;
+
+  // Escape HTML to prevent XSS bugs
+  function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // Compress image via Canvas so Firestore stores it cleanly without crashing
+  function compressImageFile(file, maxWidth = 650, quality = 0.65) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve({
+            dataUrl: canvas.toDataURL('image/jpeg', quality),
+            width: img.width,
+            height: img.height
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Haversine distance in km between two GPS points
+  function calcDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(2);
+  }
+
+  // Request Scanner's Live GPS
+  function requestScannerLocation() {
+    const badge = document.getElementById('gpsStatusBadge');
+    if (!navigator.geolocation) {
+      badge.innerText = "⚠️ GPS Unsupported";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        scannerGps = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          acc: Math.round(pos.coords.accuracy)
+        };
+        badge.className = "text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold";
+        badge.innerText = `📍 GPS Locked (±${scannerGps.acc}m)`;
+      },
+      () => {
+        badge.className = "text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold";
+        badge.innerText = "⚠️ Location Blocked (Low Trust)";
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  // Preview & Analyze Photo Authenticity ("Is it really real or nah?")
+  window.previewEvidencePhoto = async function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Check file timestamp freshness (within last 3 minutes = live camera capture)
+    const ageSeconds = (Date.now() - file.lastModified) / 1000;
+    const compressed = await compressImageFile(file);
+    compressedEvidenceBase64 = compressed.dataUrl;
+
+    let trustScore = 40;
+    if (ageSeconds < 180) trustScore += 35; // Taken right now!
+    if (scannerGps && scannerGps.acc < 150) trustScore += 25; // Accurate live GPS!
+
+    const isReal = trustScore >= 70;
+    const label = isReal
+      ? `✅ VERIFIED LIVE CAPTURE (${trustScore}% Real)`
+      : `⚠️ POSSIBLE OLD/GALLERY PHOTO (${trustScore}% Trust)`;
+
+    evidenceAuthenticity = { score: trustScore, label, isReal };
+
+    document.getElementById('evidencePreviewImg').src = compressedEvidenceBase64;
+    const badge = document.getElementById('realityCheckPreview');
+    badge.innerText = label;
+    badge.className = isReal
+      ? "absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 text-[10px] font-bold text-emerald-400 border border-emerald-500/40"
+      : "absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 text-[10px] font-bold text-amber-400 border border-amber-500/40";
+    document.getElementById('evidencePreviewWrap').classList.remove('hidden');
+  };
+
+  // Check URL ?tag= parameter on load
+  const urlParams = new URLSearchParams(window.location.search);
+  const scannedTagParam = urlParams.get('tag');
+  if (scannedTagParam) {
+    loadPublicTag(scannedTagParam.toUpperCase());
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (user) {
+      document.getElementById('topAuthBtn').innerText = 'My Tag';
+      document.getElementById('topAuthBtn').onclick = () => switchView('dashboard');
+      document.getElementById('navAccountText').innerText = 'My Tag';
+      document.getElementById('dashUserEmail').innerText = user.email;
+      await loadOwnerDashboard(user.uid);
+    } else {
+      document.getElementById('topAuthBtn').innerText = 'Login';
+      document.getElementById('topAuthBtn').onclick = () => switchView('login');
+      document.getElementById('navAccountText').innerText = 'Login';
+    }
+  });
+
+  // BUG FIX 1: STRICT 1 ACCOUNT & 1 DEVICE = 1 CAR/BIKE TAG ONLY
+  window.handleActivateTag = async function(e) {
+    e.preventDefault();
+    const errEl = document.getElementById('regError');
+    errEl.classList.add('hidden');
+
+    // Device lock check
+    if (localStorage.getItem('tagsafe_registered_tag')) {
+      errEl.innerText = `Anti-Abuse Lock: This device already registered tag #${localStorage.getItem('tagsafe_registered_tag')}. 1 device = 1 vehicle.`;
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    const tagId = document.getElementById('regTagId').value.trim().toUpperCase();
+    const title = document.getElementById('regTitle').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const upi = document.getElementById('regUpi').value.trim();
+
+    try {
+      const existingTag = await getDoc(doc(db, "tags", tagId));
+      if (existingTag.exists()) {
+        errEl.innerText = "This Tag ID is already claimed by another owner!";
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+
+      // Double check if this UID already owns a tag
+      const q = query(collection(db, "tags"), where("ownerUid", "==", cred.user.uid));
+      const owned = await getDocs(q);
+      if (!owned.empty) {
+        errEl.innerText = "Account limit reached: 1 account can only own 1 Tag ID.";
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      await setDoc(doc(db, "tags", tagId), {
+        tagId,
+        ownerUid: cred.user.uid,
+        deviceFingerprint,
+        ownerEmail: email,
+        title,
+        note: "Parked briefly! Send live photo proof if I'm blocking your way.",
+        upi,
+        parkedGps: null,
+        blockedDevices: []
+      });
+
+      localStorage.setItem('tagsafe_registered_tag', tagId);
+      currentUserTagId = tagId;
+      await loadOwnerDashboard(cred.user.uid);
+      switchView('dashboard');
+    } catch (err) {
+      errEl.innerText = err.message;
+      errEl.classList.remove('hidden');
+    }
+  };
+
+  window.handleFirebaseLogin = async function(e) {
+    e.preventDefault();
+    const errEl = document.getElementById('loginError');
+    errEl.classList.add('hidden');
+    try {
+      const cred = await signInWithEmailAndPassword(
+        auth,
+        document.getElementById('loginEmail').value.trim(),
+        document.getElementById('loginPass').value
+      );
+      await loadOwnerDashboard(cred.user.uid);
+      switchView('dashboard');
+    } catch {
+      errEl.innerText = "Invalid email or password.";
+      errEl.classList.remove('hidden');
+    }
+  };
+
+  window.logoutFirebase = async () => {
+    if (unsubAlerts) unsubAlerts();
+    if (unsubChat) unsubChat();
+    await signOut(auth);
+    switchView('home');
+  };
+
+  async function loadPublicTag(tagId) {
+    activeScannedTagId = tagId;
+    switchView('scan');
+    requestScannerLocation();
+
+    document.getElementById('scanLoading').classList.remove('hidden');
+    document.getElementById('scanContent').classList.add('hidden');
+
+    const snap = await getDoc(doc(db, "tags", tagId));
+    document.getElementById('scanLoading').classList.add('hidden');
+    document.getElementById('scanContent').classList.remove('hidden');
+
+    if (snap.exists()) {
+      const data = snap.data();
+      // Check if this prankster device was banned by the owner
+      if ((data.blockedDevices || []).includes(deviceFingerprint)) {
+        document.getElementById('evidenceFormBox').innerHTML = `<p class="text-xs text-rose-400 font-bold text-center py-4">🚫 Your device was blocked by this tag owner due to a previous fake/prank alert.</p>`;
+        return;
+      }
+      document.getElementById('scanTagBadge').innerText = `TAG ID: #${data.tagId}`;
+      document.getElementById('scanOwnerTitle').innerText = data.title;
+      document.getElementById('scanOwnerNote').innerText = data.note;
+    } else {
+      document.getElementById('scanTagBadge').innerText = `TAG ID: #${tagId} (DEMO)`;
+      document.getElementById('scanOwnerTitle').innerText = "Unclaimed Tag (Activate It First)";
+      document.getElementById('scanOwnerNote').innerText = "Tap Login -> Activate Your 1 Tag ID to claim this tag.";
+    }
+  }
+
+  // SUBMIT VERIFIED ALERT WITH PHOTO + GPS + ANTI-SPAM COOLDOWN
+  window.submitVerifiedAlert = async function() {
+    if (!compressedEvidenceBase64) {
+      alert("Mandatory: Please take a live evidence photo first so the owner knows this is real!");
+      return;
+    }
+
+    // 60-second anti-prank spam cooldown
+    const lastSent = Number(localStorage.getItem('tagsafe_last_alert') || 0);
+    if (Date.now() - lastSent < 60000) {
+      alert("Please wait 60 seconds before sending another alert.");
+      return;
+    }
+
+    const btn = document.getElementById('submitAlertBtn');
+    btn.disabled = true;
+    btn.innerText = "Uploading Evidence & GPS...";
+
+    try {
+      const reason = document.getElementById('alertReasonSelect').value;
+      const note = document.getElementById('scannerNoteInput').value.trim();
+
+      const alertRef = await addDoc(collection(db, "alerts"), {
+        tagId: activeScannedTagId,
+        reason,
+        scannerNote: note,
+        evidencePhoto: compressedEvidenceBase64,
+        authenticity: evidenceAuthenticity,
+        scannerGps: scannerGps || null,
+        scannerDevice: deviceFingerprint,
+        status: "pending", // pending | accepted | rejected
+        createdAt: serverTimestamp(),
+        timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      localStorage.setItem('tagsafe_last_alert', String(Date.now()));
+      activeAlertDocId = alertRef.id;
+
+      document.getElementById('evidenceFormBox').classList.add('hidden');
+      document.getElementById('scannerStatusBox').classList.remove('hidden');
+      document.getElementById('scannerAlertIdLabel').innerText = `Ref: #${alertRef.id.slice(0,6).toUpperCase()}`;
+
+      // Listen live for Owner's Accept / Reject decision!
+      onSnapshot(doc(db, "alerts", alertRef.id), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        const badge = document.getElementById('scannerApprovalBadge');
+        if (d.status === "accepted") {
+          badge.className = "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold";
+          badge.innerText = "✅ Owner Accepted! Chat Unlocked";
+          document.getElementById('scannerStatusDesc').classList.add('hidden');
+          document.getElementById('scannerChatContainer').classList.remove('hidden');
+          listenToChat(alertRef.id, 'scannerChatMessages');
+        } else if (d.status === "rejected") {
+          badge.className = "px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-400 text-[11px] font-bold";
+          badge.innerText = "❌ Owner Rejected Alert as Fake";
+          document.getElementById('scannerStatusDesc').innerText = "The owner marked this evidence invalid and declined chat.";
+        }
+      });
+    } catch (err) {
+      alert("Error sending alert: " + err.message);
+      btn.disabled = false;
+      btn.innerText = "Send Verified Alert & Request Chat";
+    }
+  };
+
+  // OWNER DASHBOARD & REALTIME INCOMING ALERTS
+  async function loadOwnerDashboard(uid) {
+    const q = query(collection(db, "tags"), where("ownerUid", "==", uid));
+    const snap = await getDocs(q);
+    if (snap.empty) return;
+
+    ownerTagData = snap.docs[0].data();
+    currentUserTagId = ownerTagData.tagId;
+
+    document.getElementById('dashTagIdBadge').innerText = `LOCKED TO 1 DEVICE • #${ownerTagData.tagId}`;
+    document.getElementById('dashLabelPreview').innerText = ownerTagData.title;
+    document.getElementById('inputTagTitle').value = ownerTagData.title;
+    document.getElementById('inputTagNote').value = ownerTagData.note;
+
+    if (ownerTagData.parkedGps) {
+      document.getElementById('ownerSavedGpsText').innerText = `Pinned: ${ownerTagData.parkedGps.lat.toFixed(4)}, ${ownerTagData.parkedGps.lng.toFixed(4)}`;
+    }
+
+    const tagUrl = `${baseUrl}?tag=${ownerTagData.tagId}`;
+    document.getElementById('dashQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(tagUrl)}&bgcolor=ffffff&color=090d16`;
+
+    // Real-time listener for incoming alerts on this Tag ID
+    if (unsubAlerts) unsubAlerts();
+    const alertsQ = query(collection(db, "alerts"), where("tagId", "==", ownerTagData.tagId));
+    unsubAlerts = onSnapshot(alertsQ, (snapshot) => {
+      const feed = document.getElementById('ownerAlertsFeed');
+      if (snapshot.empty) {
+        feed.innerHTML = `<p class="text-xs text-slate-500 bg-slate-900 p-4 rounded-xl border border-slate-800">No alerts yet. Scan your QR to test!</p>`;
+        return;
+      }
+
+      const items = [];
+      snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+      items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      feed.innerHTML = items.map(item => {
+        const isReal = item.authenticity?.isReal;
+        const authBadge = isReal
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">${esc(item.authenticity?.label)}</span>`
+          : `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">${esc(item.authenticity?.label || 'Unverified')}</span>`;
+
+        let gpsHtml = `<span class="text-[11px] text-rose-400">📍 Scanner blocked GPS</span>`;
+        if (item.scannerGps) {
+          const mapLink = `https://www.google.com/maps?q=${item.scannerGps.lat},${item.scannerGps.lng}`;
+          let distStr = "";
+          if (ownerTagData.parkedGps) {
+            const km = calcDistanceKm(ownerTagData.parkedGps.lat, ownerTagData.parkedGps.lng, item.scannerGps.lat, item.scannerGps.lng);
+            distStr = ` • <strong>${km} km</strong> from your parked pin`;
+          }
+          gpsHtml = `<a href="${mapLink}" target="_blank" class="text-[11px] text-sky-400 underline font-semibold">📍 View Scanner GPS on Map</a><span class="text-[10px] text-slate-400">${distStr}</span>`;
+        }
+
+        let actionBtns = "";
+        if (item.status === "pending") {
+          actionBtns = `
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <button onclick="decideAlert('${item.id}', 'accepted', '${esc(item.reason)}')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                ✅ Accept & Open Chat
+              </button>
+              <button onclick="decideAlert('${item.id}', 'rejected', '', '${esc(item.scannerDevice)}')" class="py-2 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-xs">
+                ❌ Fake / Reject
+              </button>
+            </div>`;
+        } else if (item.status === "accepted") {
+          actionBtns = `
+            <button onclick="openOwnerChat('${item.id}', '${esc(item.reason)}')" class="mt-2 w-full py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-xs">
+              💬 Open Unlocked Live Chat & Reward
+            </button>`;
+        } else {
+          actionBtns = `<p class="text-[11px] text-rose-400 font-bold pt-1">Rejected & Device Blocked</p>`;
+        }
+
+        return `
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              ${authBadge}
+              <span class="text-[10px] text-slate-400">${esc(item.timeStr)}</span>
+            </div>
+            <p class="text-xs font-extrabold text-white">${esc(item.reason)}</p>
+            ${item.scannerNote ? `<p class="text-xs text-slate-300 bg-slate-950 p-2 rounded-lg">"${esc(item.scannerNote)}"</p>` : ''}
+            <img src="${item.evidencePhoto}" class="w-full h-44 object-cover rounded-xl border border-slate-700" />
+            <div>${gpsHtml}</div>
+            ${actionBtns}
+          </div>`;
+      }).join('');
+    });
+  }
+
+  // OWNER ACCEPT OR REJECT + BAN PRANKSTER
+  window.decideAlert = async function(alertId, decision, reasonTitle, scannerDev) {
+    await updateDoc(doc(db, "alerts", alertId), { status: decision });
+    if (decision === "accepted") {
+      openOwnerChat(alertId, reasonTitle);
+    } else if (decision === "rejected" && scannerDev && currentUserTagId) {
+      const updatedBans = [...(ownerTagData.blockedDevices || []), scannerDev];
+      await updateDoc(doc(db, "tags", currentUserTagId), { blockedDevices: updatedBans });
+    }
+  };
+
+  window.openOwnerChat = function(alertId, title) {
+    activeAlertDocId = alertId;
+    document.getElementById('ownerChatTitle').innerText = title || "Live Recovery Chat";
+    document.getElementById('ownerChatPanel').classList.remove('hidden');
+    listenToChat(alertId, 'ownerChatMessages');
+    document.getElementById('ownerChatPanel').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  window.closeOwnerChat = () => {
+    document.getElementById('ownerChatPanel').classList.add('hidden');
+  };
+
+  // REAL-TIME TWO-WAY CHAT WITH IMAGE SUPPORT
+  function listenToChat(alertId, containerId) {
+    if (unsubChat) unsubChat();
+    const msgsQ = query(collection(db, "alerts", alertId, "messages"), orderBy("createdAt", "asc"));
+    unsubChat = onSnapshot(msgsQ, (snap) => {
+      const box = document.getElementById(containerId);
+      if (snap.empty) {
+        box.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-6">Chat unlocked! Send a message or photo below.</p>`;
+        return;
+      }
+      box.innerHTML = snap.docs.map(d => {
+        const m = d.data();
+        const isOwner = m.sender === "Owner";
+        return `
+          <div class="flex flex-col ${isOwner ? 'items-end' : 'items-start'}">
+            <span class="text-[9px] text-slate-400 mb-0.5">${esc(m.sender)} • ${esc(m.timeStr || '')}</span>
+            <div class="max-w-[82%] px-3 py-2 rounded-xl text-xs ${isOwner ? 'bg-sky-500 text-slate-950 font-semibold' : 'bg-slate-800 text-white'}">
+              ${m.text ? `<p>${esc(m.text)}</p>` : ''}
+              ${m.image ? `<img src="${m.image}" class="mt-1 rounded-lg max-h-40 object-cover" />` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    });
+  }
+
+  window.sendChatText = async function(senderRole) {
+    if (!activeAlertDocId) return;
+    const inputId = senderRole === 'Owner' ? 'ownerChatInput' : 'scannerChatInput';
+    const input = document.getElementById(inputId);
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+
+    await addDoc(collection(db, "alerts", activeAlertDocId, "messages"), {
+      sender: senderRole,
+      text,
+      image: null,
+      createdAt: serverTimestamp(),
+      timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+  };
+
+  window.sendChatImage = async function(e, senderRole) {
+    const file = e.target.files[0];
+    if (!file || !activeAlertDocId) return;
+    const compressed = await compressImageFile(file, 550, 0.6);
+    await addDoc(collection(db, "alerts", activeAlertDocId, "messages"), {
+      sender: senderRole,
+      text: "",
+      image: compressed.dataUrl,
+      createdAt: serverTimestamp(),
+      timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+  };
+
+  window.promptRewardMessage = async function() {
+    if (!activeAlertDocId) return;
+    const amount = prompt("How much reward (₹) do you want to offer for their help?", "100");
+    if (!amount) return;
+    await addDoc(collection(db, "alerts", activeAlertDocId, "messages"), {
+      sender: "Owner",
+      text: `🎁 Thank you so much! I'd like to send you ₹${amount} as a reward. Please reply with your UPI ID or QR photo!`,
+      image: null,
+      createdAt: serverTimestamp(),
+      timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+  };
+
+  window.saveOwnerParkedLocation = function() {
+    if (!navigator.geolocation || !currentUserTagId) return;
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const gps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      await updateDoc(doc(db, "tags", currentUserTagId), { parkedGps: gps });
+      ownerTagData.parkedGps = gps;
+      document.getElementById('ownerSavedGpsText').innerText = `Pinned: ${gps.lat.toFixed(4)}, ${gps.lng.toFixed(4)}`;
+    });
+  };
+
+  window.saveTagToFirebase = async function() {
+    if (!currentUserTagId) return;
+    const title = document.getElementById('inputTagTitle').value.trim();
+    const note = document.getElementById('inputTagNote').value.trim();
+    await updateDoc(doc(db, "tags", currentUserTagId), { title, note });
+    document.getElementById('dashLabelPreview').innerText = title;
+    const toast = document.getElementById('saveToast');
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 2500);
+  };
+
+  window.openDemoScan = () => loadPublicTag(currentUserTagId || "TS-101");
+  window.openMyLiveScan = () => loadPublicTag(currentUserTagId || "TS-101");
+  window.handleAccountNav = () => switchView(currentUser ? 'dashboard' : 'login');
+</script>
+
+<script>
+  lucide.createIcons();
+  window.switchView = function(viewName) {
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.remove('text-sky-400');
+      btn.classList.add('text-slate-400');
+      if (btn.dataset.target === viewName || (viewName === 'dashboard' && btn.dataset.target === 'login')) {
+        btn.classList.remove('text-slate-400');
+        btn.classList.add('text-sky-400');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.orderWhatsApp = function(packName) {
+    const phone = '919999999999'; // Put your dad's WhatsApp number here
+    const msg = encodeURIComponent(`Hi TagSafe! I want to order ${packName}.`);
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  };
+</script>
+
+</body>
+</html>
