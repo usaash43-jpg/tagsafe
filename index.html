@@ -1,0 +1,542 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TagSafe — Smart Privacy QR Tags for Cars, Bikes & Keys</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #0b1120;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      position: relative;
+      padding-bottom: 84px;
+    }
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell border-x border-slate-800/80">
+
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 glass px-4 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('home')">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
+        <i data-lucide="qr-code" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <h1 class="text-base font-extrabold tracking-tight leading-none">TagSafe<span class="text-sky-400">.in</span></h1>
+        <p class="text-[10px] text-slate-400 font-medium mt-0.5">Privacy Smart Tags</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="switchView('scan')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400 border border-slate-700 flex items-center gap-1.5 transition">
+        <i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Demo Scan
+      </button>
+      <button id="topAuthBtn" onclick="switchView('login')" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
+        Login
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME UI VIEW ==================== -->
+  <section id="view-home" class="view-section active px-4 pt-5 space-y-6">
+
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-5">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-[11px] font-semibold mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Zero Phone Number Exposure
+      </div>
+      <h2 class="text-2xl font-extrabold leading-tight">
+        Protect Your Vehicle & Keys <span class="gradient-text">Without Sharing Your Number.</span>
+      </h2>
+      <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+        Stick a TagSafe QR on your car, bike, or keychain. Anyone can alert you instantly on WhatsApp or Call if your vehicle is blocking a gate—without seeing your personal mobile number.
+      </p>
+
+      <!-- Visual Product Mockup Card -->
+      <div class="mt-5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://tagsafe.in/demo-car-01&bgcolor=0f172a&color=38bdf8" alt="Sample TagSafe QR" class="w-14 h-14 rounded-lg border border-slate-700 p-1 bg-slate-900" />
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Active Tag #MH20-884</span>
+            <p class="text-sm font-bold text-white">Car Dashboard Sticker</p>
+            <p class="text-[11px] text-slate-400">Scan to notify owner privately</p>
+          </div>
+        </div>
+        <button onclick="switchView('scan')" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-bold border border-sky-500/30 shrink-0">
+          Try Scan →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button onclick="switchView('order')" class="py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/20">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i> Get Tag (₹249)
+        </button>
+        <button onclick="switchView('login')" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 border border-slate-700">
+          <i data-lucide="sliders" class="w-4 h-4"></i> Manage My Tag
+        </button>
+      </div>
+    </div>
+
+    <!-- Use Cases Visual Grid -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-slate-200">Where You Can Use TagSafe</h3>
+        <span class="text-[11px] text-sky-400 font-medium">1 App • All Tags</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Card 1 -->
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <div class="h-24 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80" alt="Car Parking Alert" class="w-full h-full object-cover opacity-80" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-sky-400">Car & Bike</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Wrong Parking Alert</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Avoid flat tires & towing calls.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <div class="h-24 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80" alt="Smart Keychain" class="w-full h-full object-cover opacity-80" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-emerald-400">Keys & Bags</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Lost Key Recovery</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Finder scans & messages you.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <div class="h-24 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="Pet Collar Tag" class="w-full h-full object-cover opacity-80" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-amber-400">Pet Collar</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Pet Safety ID</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Shows medical notes & alert button.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+          <div class="h-24 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=500&q=80" alt="Helmet & Bike" class="w-full h-full object-cover opacity-80" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-rose-400">Emergency</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-white">Helmet SOS Tag</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Blood group & family SOS contact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+      <h3 class="text-sm font-bold text-white">How TagSafe Works</h3>
+      <div class="flex items-start gap-3">
+        <div class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
+        <div>
+          <p class="text-xs font-bold text-slate-200">Stick or Attach Your TagSafe QR</p>
+          <p class="text-[11px] text-slate-400">Waterproof, sun-resistant physical QR tag for car windshield, bike, or keys.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
+        <div>
+          <p class="text-xs font-bold text-slate-200">Anyone Scans With Normal Camera</p>
+          <p class="text-[11px] text-slate-400">No app download needed for the scanner. Opens instant alert buttons.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
+        <div>
+          <p class="text-xs font-bold text-slate-200">You Get Instant Alert Privately</p>
+          <p class="text-[11px] text-slate-400">Your personal phone number stays 100% hidden until you choose to reply.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== 2. LIVE SCANNER VIEW (WHAT STRANGERS SEE) ==================== -->
+  <section id="view-scan" class="view-section px-4 pt-5 space-y-4">
+    <div class="flex items-center justify-between">
+      <button onclick="switchView('home')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+      </button>
+      <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold border border-emerald-500/30">
+        ● Live Tag Preview
+      </span>
+    </div>
+
+    <!-- Vehicle / Tag Profile Card -->
+    <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-5 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="car" class="w-7 h-7 text-sky-400"></i>
+      </div>
+      <span class="text-[11px] font-mono text-slate-400">TAG ID: #TS-MH20-884</span>
+      <h2 id="scanOwnerTitle" class="text-lg font-extrabold text-white mt-0.5">Aarav's Hyundai Creta</h2>
+      <div class="mt-2 inline-block px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+        💬 "<span id="scanOwnerNote">Parked briefly! Tap below if I'm blocking your way, I'll move it in 2 mins.</span>"
+      </div>
+    </div>
+
+    <!-- One-Tap Reason Buttons -->
+    <div class="space-y-2.5">
+      <p class="text-xs font-bold text-slate-300 px-1">Select an issue to notify the owner:</p>
+
+      <button onclick="triggerAlert('🚗 Your vehicle is blocking my gate/way!')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition group">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Vehicle Blocking Way</p>
+            <p class="text-[11px] text-slate-400">Send urgent move-vehicle ping</p>
+          </div>
+        </div>
+        <i data-lucide="send" class="w-4 h-4 text-slate-500 group-hover:text-sky-400"></i>
+      </button>
+
+      <button onclick="triggerAlert('💡 Your car headlights / cabin lights are left ON!')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition group">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
+            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Lights / Window Left Open</p>
+            <p class="text-[11px] text-slate-400">Prevent battery drain or theft</p>
+          </div>
+        </div>
+        <i data-lucide="send" class="w-4 h-4 text-slate-500 group-hover:text-sky-400"></i>
+      </button>
+
+      <button onclick="triggerAlert('🔑 I found your lost keys / item!')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition group">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Found Lost Keys / Item</p>
+            <p class="text-[11px] text-slate-400">Share pickup spot with owner</p>
+          </div>
+        </div>
+        <i data-lucide="send" class="w-4 h-4 text-slate-500 group-hover:text-sky-400"></i>
+      </button>
+
+      <button onclick="triggerAlert('🚨 EMERGENCY: Please check on your vehicle immediately!')" class="w-full p-3.5 rounded-xl bg-rose-950/40 hover:bg-rose-950/70 border border-rose-500/30 flex items-center justify-between text-left transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-rose-500 text-white flex items-center justify-center">
+            <i data-lucide="siren" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-rose-300">Emergency / Tow / Damage Alert</p>
+            <p class="text-[11px] text-rose-400/80">Triggers high-priority alert</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-rose-400"></i>
+      </button>
+    </div>
+
+    <!-- Alert Confirmation Box -->
+    <div id="alertFeedback" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-4 space-y-2">
+      <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Private Alert Sent to Owner!
+      </div>
+      <p id="alertFeedbackText" class="text-xs text-slate-300"></p>
+      <p class="text-[10px] text-slate-400">Owner's real mobile number remains hidden for privacy.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 3. LOGIN / SIGNUP PAGE ==================== -->
+  <section id="view-login" class="view-section px-4 pt-6 space-y-5">
+    <div class="text-center space-y-1.5">
+      <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center mx-auto">
+        <i data-lucide="shield-check" class="w-6 h-6 text-sky-400"></i>
+      </div>
+      <h2 class="text-xl font-extrabold text-white">Tag Owner Portal</h2>
+      <p class="text-xs text-slate-400">Login to edit your QR status, message & privacy settings</p>
+    </div>
+
+    <form onsubmit="handleLogin(event)" class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mobile Number or Email</label>
+        <input id="loginEmail" type="text" required placeholder="e.g. aarav@tagsafe.in or 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="block text-xs font-semibold text-slate-300">Password / PIN</label>
+          <span class="text-[11px] text-sky-400 cursor-pointer" onclick="fillDemoLogin()">Auto-fill Demo</span>
+        </div>
+        <input id="loginPass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-500/20 transition">
+        Sign In to Dashboard
+      </button>
+
+      <div class="pt-2 border-t border-slate-800 text-center">
+        <p class="text-[11px] text-slate-400">
+          Bought a physical TagSafe card? 
+          <button type="button" onclick="fillDemoLogin()" class="text-sky-400 font-bold underline">Activate New Tag ID</button>
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ==================== 4. OWNER DASHBOARD (AFTER LOGIN) ==================== -->
+  <section id="view-dashboard" class="view-section px-4 pt-5 space-y-5">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-[11px] text-slate-400">Welcome back,</p>
+        <h2 class="text-base font-extrabold text-white">Aarav Sharma</h2>
+      </div>
+      <button onclick="logoutUser()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-rose-400 text-xs font-semibold border border-slate-700">
+        Logout
+      </button>
+    </div>
+
+    <!-- Live QR Card Generator -->
+    <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-slate-800 p-4 flex items-center gap-4">
+      <img id="dashQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://tagsafe.in/tag/TS-MH20-884&bgcolor=ffffff&color=090d16" alt="Owner QR" class="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0" />
+      <div class="space-y-1">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">ACTIVE • #TS-MH20-884</span>
+        <p class="text-sm font-bold text-white" id="dashLabelPreview">Aarav's Hyundai Creta</p>
+        <p class="text-[11px] text-slate-400">Print this QR on your dashboard sticker or keychain.</p>
+        <button onclick="switchView('scan')" class="text-[11px] font-bold text-sky-400 hover:underline pt-0.5 inline-block">
+          Preview Public Scan Page →
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Tag Settings -->
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3.5">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Customize Live Tag</h3>
+
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Vehicle / Item Title</label>
+        <input id="inputTagTitle" type="text" value="Aarav's Hyundai Creta" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">Public Status Note (Shown on Scan)</label>
+        <textarea id="inputTagNote" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500">Parked briefly! Tap below if I'm blocking your way, I'll move it in 2 mins.</textarea>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-300 mb-1">WhatsApp Alert Number (Kept Hidden)</label>
+        <input id="inputOwnerPhone" type="text" value="+91 98230 XXXXX" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-500" />
+      </div>
+
+      <!-- Privacy Toggles -->
+      <div class="flex items-center justify-between pt-1">
+        <div>
+          <p class="text-xs font-bold text-slate-200">Hide Mobile Number</p>
+          <p class="text-[10px] text-slate-400">Route alerts via TagSafe relay</p>
+        </div>
+        <input type="checkbox" checked class="w-4 h-4 accent-sky-500" />
+      </div>
+
+      <button onclick="saveTagSettings()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
+        Save & Update Live Tag
+      </button>
+      <p id="saveToast" class="hidden text-center text-[11px] text-emerald-400 font-semibold">✓ Tag updated live! Check Demo Scan to see changes.</p>
+    </div>
+
+    <!-- Recent Scan Logs -->
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Recent Scan Activity</h3>
+      <div id="scanLogsList" class="space-y-2 text-xs">
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-300">🚗 Vehicle Blocking Way</span>
+          <span class="text-[10px] text-slate-500">Today, 6:15 PM</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-300">💡 Lights Left On</span>
+          <span class="text-[10px] text-slate-500">Yesterday</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ORDER / PRICING PAGE ==================== -->
+  <section id="view-order" class="view-section px-4 pt-5 space-y-4">
+    <h2 class="text-lg font-extrabold text-white">Order Your TagSafe Kit</h2>
+    <p class="text-xs text-slate-400">Waterproof laminated QR tags + Lifetime TagSafe Dashboard access.</p>
+
+    <div class="space-y-3">
+      <div class="p-4 rounded-2xl bg-slate-900 border-2 border-sky-500 relative">
+        <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 text-[10px] font-extrabold">MOST POPULAR</span>
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Car + Bike Combo Pack</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">2 Windshield Stickers + 1 Keychain Tag</p>
+          </div>
+          <p class="text-lg font-extrabold text-sky-400">₹249</p>
+        </div>
+        <button onclick="orderWhatsApp('Car + Bike Combo Pack (₹249)')" class="mt-3 w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">
+          Order via WhatsApp / UPI
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Single Key / Pet QR Tag</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">1 Heavy-Duty Laminated Keyring Tag</p>
+          </div>
+          <p class="text-lg font-extrabold text-white">₹149</p>
+        </div>
+        <button onclick="orderWhatsApp('Single Key/Pet QR Tag (₹149)')" class="mt-3 w-full py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs border border-slate-700">
+          Order via WhatsApp / UPI
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION BAR (NATIVE APP FEEL) -->
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] glass border-t border-slate-800 px-6 py-2.5 flex items-center justify-between z-50">
+    <button onclick="switchView('home')" class="nav-btn flex flex-col items-center gap-1 text-sky-400" data-target="home">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="switchView('scan')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="scan">
+      <i data-lucide="qr-code" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Live Scan</span>
+    </button>
+    <button onclick="switchView('order')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="order">
+      <i data-lucide="tag" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Get Tag</span>
+    </button>
+    <button onclick="handleAccountNav()" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="login">
+      <i data-lucide="user-circle" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold" id="navAccountText">Login</span>
+    </button>
+  </nav>
+
+</div>
+
+<script>
+  lucide.createIcons();
+  let isLoggedIn = false;
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+
+    // Update bottom nav highlight
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.remove('text-sky-400');
+      btn.classList.add('text-slate-400');
+      if (btn.dataset.target === viewName || (viewName === 'dashboard' && btn.dataset.target === 'login')) {
+        btn.classList.remove('text-slate-400');
+        btn.classList.add('text-sky-400');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleAccountNav() {
+    switchView(isLoggedIn ? 'dashboard' : 'login');
+  }
+
+  function fillDemoLogin() {
+    document.getElementById('loginEmail').value = 'aarav@tagsafe.in';
+    document.getElementById('loginPass').value = '123456';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    isLoggedIn = true;
+    document.getElementById('topAuthBtn').innerText = 'Dashboard';
+    document.getElementById('topAuthBtn').onclick = () => switchView('dashboard');
+    document.getElementById('navAccountText').innerText = 'My Tag';
+    switchView('dashboard');
+  }
+
+  function logoutUser() {
+    isLoggedIn = false;
+    document.getElementById('topAuthBtn').innerText = 'Login';
+    document.getElementById('topAuthBtn').onclick = () => switchView('login');
+    document.getElementById('navAccountText').innerText = 'Login';
+    switchView('home');
+  }
+
+  function saveTagSettings() {
+    const newTitle = document.getElementById('inputTagTitle').value;
+    const newNote = document.getElementById('inputTagNote').value;
+
+    document.getElementById('scanOwnerTitle').innerText = newTitle;
+    document.getElementById('dashLabelPreview').innerText = newTitle;
+    document.getElementById('scanOwnerNote').innerText = newNote;
+
+    const toast = document.getElementById('saveToast');
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3000);
+  }
+
+  function triggerAlert(message) {
+    const box = document.getElementById('alertFeedback');
+    const text = document.getElementById('alertFeedbackText');
+    text.innerText = 'Sent: "' + message + '"';
+    box.classList.remove('hidden');
+
+    // Add to dashboard logs dynamically
+    const logs = document.getElementById('scanLogsList');
+    const newLog = document.createElement('div');
+    newLog.className = 'p-2.5 rounded-lg bg-slate-950 border border-sky-500/40 flex justify-between items-center';
+    newLog.innerHTML = `<span class="text-sky-300 font-medium">${message}</span><span class="text-[10px] text-emerald-400">Just now</span>`;
+    logs.prepend(newLog);
+  }
+
+  function orderWhatsApp(packName) {
+    // Replace 919999999999 with your dad's WhatsApp Business number later
+    const phone = '919999999999';
+    const msg = encodeURIComponent(`Hi TagSafe! I want to order the ${packName}. Please share UPI details.`);
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
